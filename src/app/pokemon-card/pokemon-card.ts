@@ -47,7 +47,7 @@ export class PokemonCard  implements OnInit {
 
 
 
-    ///////////////////////// Me quede hasta aqui  ya obtengo los 100 pokemones
+    ///////////////////////// Me quede hasta aqui  ya obtengo los 100 pokemonesddddd
   }
 
 
