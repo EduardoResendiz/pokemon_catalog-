@@ -36,10 +36,16 @@ jobs:
       - name: Build Angular app
         run: npx ng build --configuration production --base-href "/${{ github.event.repository.name }}/"
 
+      - name: Locate build output
+        id: find-dist
+        run: |
+          INDEX_PATH=$(find dist -name "index.html" -print -quit)
+          echo "dist_dir=$(dirname "$INDEX_PATH")" >> $GITHUB_OUTPUT
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "dist/pokemon-catalog/browser"
+          path: ${{ steps.find-dist.outputs.dist_dir }}
 
       - name: Deploy to GitHub Pages
         id: deployment
